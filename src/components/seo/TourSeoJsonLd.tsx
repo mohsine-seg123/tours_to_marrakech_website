@@ -428,7 +428,7 @@ export default function TourSeoJsonLd({ tour, locale }: TourSeoJsonLdProps) {
        * PRIX
        *
        * Important :
-       * le frontend affiche actuellement $.
+       * le frontend affiche actuellement des euros.
        * Le JSON-LD doit utiliser la même devise.
        */
       ...(tour.price !== null && {
@@ -439,7 +439,7 @@ export default function TourSeoJsonLd({ tour, locale }: TourSeoJsonLdProps) {
 
           price: tour.price,
 
-          priceCurrency: "USD",
+          priceCurrency: "EUR",
 
           seller: {
             "@id": ORGANIZATION_ID,
