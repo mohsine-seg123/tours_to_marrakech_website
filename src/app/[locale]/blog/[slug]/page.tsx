@@ -6,7 +6,7 @@ import {
   getAlternateBlogSlugsBySlug,
   type Locale,
   getBlogCards,
-  getLatestBlogSlugs,
+  getAllBlogSlugs,
 } from "@/lib/supabase/blogs";
 import { RegisterAlternateSlugs } from "@/components/RegisterAlternaternateSlugs";
 import {BlogFaqAccordion} from "@/components/sections/blog/BlogFaqAccordion";
@@ -33,7 +33,7 @@ export async function generateStaticParams() {
   const paramsList: { locale: Locale; slug: string }[] = [];
 
   for (const locale of locales) {
-    const slugs = await getLatestBlogSlugs(locale, 6);
+    const slugs = await getAllBlogSlugs(locale);
 
     slugs.forEach((slug) => {
       paramsList.push({ locale, slug });
