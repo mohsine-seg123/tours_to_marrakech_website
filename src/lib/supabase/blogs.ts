@@ -67,6 +67,8 @@ export interface PaginatedBlogCards {
   hasMore: boolean;
 }
 
+
+
 export async function getBlogCards(
   locale: Locale,
   page: number = 1,
@@ -78,10 +80,18 @@ export async function getBlogCards(
   const { data, error, count } = await supabase
     .from(TABLE)
     .select(
-      `id, cover_image, alt_image, timeread, ${locale}->>keywords, ${locale}->>title, ${locale}->>slug, ${locale}->>seo_description`,
+      `id, cover_image, alt_image, timeread,
+       ${locale}->>keywords,
+       ${locale}->>title,
+       ${locale}->>slug,
+       ${locale}->>seo_description`,
       { count: "exact" },
     )
     .eq("published", true)
+    .not(`${locale}->>slug`, "is", null)
+    .neq(`${locale}->>slug`, "")
+    .neq(`${locale}->>slug`, "null")
+    .neq(`${locale}->>slug`, "undefined")
     .order("created_at", { ascending: false })
     .range(from, to);
 
@@ -96,16 +106,27 @@ export async function getBlogCards(
     throw new Error("BLOG_CARDS_FETCH_FAILED");
   }
 
-  const cards: BlogCard[] = (data ?? []).map((row: any) => ({
-    id: row.id,
-    slug: row.slug,
-    title: row.title,
-    keywords: row.keywords,
-    description: row.seo_description,
-    coverImage: row.cover_image,
-    altImage: row.alt_image,
-    timeread: row.timeread,
-  }));
+  const cards: BlogCard[] = (data ?? [])
+    .filter((row: any) => {
+      const slug = row.slug;
+
+      return (
+        typeof slug === "string" &&
+        slug.trim().length > 0 &&
+        slug.trim() !== "null" &&
+        slug.trim() !== "undefined"
+      );
+    })
+    .map((row: any) => ({
+      id: row.id,
+      slug: row.slug.trim(),
+      title: row.title || "",
+      keywords: row.keywords || [],
+      description: row.seo_description || "",
+      coverImage: row.cover_image,
+      altImage: row.alt_image,
+      timeread: row.timeread,
+    }));
 
   const total = count ?? 0;
   const totalPages = Math.ceil(total / pageSize);
@@ -118,6 +139,7 @@ export async function getBlogCards(
     hasMore: page < totalPages,
   };
 }
+
 
 export const getBlogDetail = cache(
   async (locale: Locale, slug: string): Promise<BlogDetail | null> => {
@@ -168,6 +190,8 @@ export const getBlogDetail = cache(
   },
 );
 
+
+
 export async function getAllBlogSlugs(locale: Locale): Promise<string[]> {
   const { data, error } = await supabase
     .from(TABLE)
@@ -180,32 +204,38 @@ export async function getAllBlogSlugs(locale: Locale): Promise<string[]> {
     return [];
   }
 
-  return (data ?? []).map((row) => row.slug).filter(Boolean);
+  return (data ?? [])
+  .map((row) => row.slug?.trim())
+  .filter(
+    (slug): slug is string =>
+      typeof slug === "string" &&
+      slug.length > 0 &&
+      slug !== "null" &&
+      slug !== "undefined"
+  );
 }
 
-export async function getLatestBlogSlugs(
-  locale: Locale,
-  limit = 6,
-): Promise<string[]> {
+
+
+export async function getLatestBlogSlugs(locale: Locale,limit = 6,): Promise<string[]> {
+
   const { data, error } = await supabase
     .from(TABLE)
     .select(`slug:${locale}->>slug`)
     .eq("published", true)
     .not(`${locale}->>slug`, "is", null)
+    .neq(`${locale}->>slug`, "")
+    .neq(`${locale}->>slug`, "null")
+    .neq(`${locale}->>slug`, "undefined")
     .order("created_at", { ascending: false })
     .limit(limit);
 
   if (error) {
-    console.error("getLatestBlogSlugs error:", {
-      locale,
-      message: error.message,
-    });
+    console.error("getLatestBlogSlugs error:", {locale,message: error.message,});
     return [];
   }
 
-  return (data ?? [])
-    .map((row) => row.slug)
-    .filter((slug): slug is string => Boolean(slug));
+  return (data ?? []).map((row) => row.slug).filter((slug): slug is string => Boolean(slug));
 }
 
 export async function getAlternateBlogSlugs(

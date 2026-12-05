@@ -21,8 +21,14 @@ interface BlogCardHorizontalProps {
 }
 
 export function BlogCard({ card, locale }: BlogCardHorizontalProps) {
+
+   const slug = card.slug?.trim();
+
+   if (!slug || slug === "null" || slug === "undefined") {
+     console.error("Invalid blog card slug:", {id: card.id,locale,slug: card.slug,});
+     return null;
+   }
   
-  // Parsing sécurisé des mots-clés (qu'ils soient sous forme de chaîne JSON ou de tableau)
   let parsedKeywords: string[] = [];
   if (Array.isArray(card.keywords)) {
     parsedKeywords = card.keywords;
@@ -42,7 +48,7 @@ export function BlogCard({ card, locale }: BlogCardHorizontalProps) {
         locale,
         href: {
           pathname: "/blog/[slug]",
-          params: { slug: card.slug },
+          params: {slug },
         },
       })}
       className="group relative flex flex-col md:flex-row gap-6 lg:gap-8">
@@ -56,7 +62,6 @@ export function BlogCard({ card, locale }: BlogCardHorizontalProps) {
         />
       </div>
 
-      {/* 📝 CONTENU TEXTE (À droite sur Desktop) */}
       <div className="flex flex-1 flex-col justify-between py-1">
         <div className="space-y-2.5">
           {/* Méta : Temps de lecture & Date */}

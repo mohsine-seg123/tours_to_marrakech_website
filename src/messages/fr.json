@@ -27,10 +27,9 @@
   },
   "Hero": {
     "eyebrow": "voyage au maroc circuit",
-    "title": "Tours <highlight>Marrakech</highlight> Désert - Excursions depuis Marrakech",
-    "subtitle": "Circuit Désert de Marrakech & Voyages au Maroc",
-    "description": "Explorez le Maroc avec des experts locaux. Circuits privés, excursions dans le désert et activités inoubliables, avec des itinéraires sur mesure vers le Sahara.",
-    "ctaPrimary": "Circuits Privés",
+    "title": "Circuits dans le désert depuis <highlight>Marrakech</highlight> & Excursions au Sahara",
+    "subtitle": "Circuits privés vers Merzouga, excursions dans le désert et voyages sur mesure au Maroc",
+    "description": "Explorez le Maroc avec des experts locaux grâce à nos circuits privés depuis Marrakech jusqu'à Merzouga. Découvrez le Sahara, les balades à dos de chameau et des voyages sur mesure à travers le Maroc.",    "ctaPrimary": "Circuits Privés",
     "ctaSecondary": "Obtenez un devis gratuit"
   },
   "Destinations": {

@@ -26,12 +26,12 @@
     "changeLanguage": "Cambiar de idioma"
   },
   "Hero": {
-    "eyebrow": "Tours por Marruecos",
-    "title": "Tours <highlight>Marrakech</highlight> Desierto - Excursiones desde Marrakech",
-    "subtitle": "Tour del Desierto de Marrakech & privados Paquetes por Marruecos",
-    "description": "Explora Marruecos con expertos locales. Tours privados, excursiones al desierto y actividades inolvidables, con itinerarios a medida hacia el Sahara.",
-    "ctaPrimary": "Tours Privados",
-    "ctaSecondary": "Solicitar un presupuesto gratuito"
+  "eyebrow": "Tours por Marruecos",
+  "title": "Tours por el <highlight>Desierto de Marrakech</highlight> y Excursiones al Sahara",
+  "subtitle": "Viajes privados al desierto desde Marrakech y circuitos personalizados por Marruecos",
+   "description": "Explora Marruecos con expertos locales en nuestros circuitos privados desde Marrakech hasta Merzouga. Descubre el Sáhara, los paseos en camello y viajes personalizados por Marruecos." ,
+   "ctaPrimary": "Tours Privados",
+  "ctaSecondary": "Solicitar un presupuesto gratuito"
   },
   "Destinations": {
     "title": "Explora los Mejores Destinos de Marruecos",

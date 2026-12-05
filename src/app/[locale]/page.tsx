@@ -18,6 +18,8 @@ export function generateStaticParams() {
   return [{ locale: "en" }, { locale: "fr" }, { locale: "es" }];
 }
 
+
+
 export async function generateMetadata({ params,}: {params: Promise<{ locale: Locale }>;}): Promise<Metadata> {
 
   const { locale } = await params;
@@ -29,7 +31,7 @@ export async function generateMetadata({ params,}: {params: Promise<{ locale: Lo
 
 const metadataByLocale = {
   en: {
-    title: "Marrakech Desert Tours & Sahara Trips | Tours Marrakech Desert",
+    title: "Marrakech Desert Tours & Sahara Trips",
     description:"Explore Morocco with Tours Marrakech Desert. Discover private Sahara tours from Marrakech to Merzouga, camel rides, Atlas Mountains and tailor-made trips.",
     keywords: [
       "tours marrakech desert",
@@ -44,7 +46,7 @@ const metadataByLocale = {
   },
 
   fr: {
-    title: "Circuits Désert Marrakech & Sahara | Tours Marrakech Desert",
+    title: "Circuits Désert Marrakech & Sahara ",
     description:
       "Découvrez le Maroc avec Tours Marrakech Desert. Circuits privés au Sahara depuis Marrakech, désert de Merzouga, balades à dos de dromadaire et voyages sur mesure.",
     keywords: [
@@ -60,7 +62,7 @@ const metadataByLocale = {
   },
 
   es: {
-    title: "Tours por el Desierto desde Marrakech | Tours Marrakech Desert",
+    title: "Tours por el Desierto desde Marrakech",
     description:
       "Descubre Marruecos con Tours Marrakech Desert. Excursiones privadas al Sahara desde Marrakech, viajes a Merzouga, paseos en camello y rutas a medida.",
     keywords: [

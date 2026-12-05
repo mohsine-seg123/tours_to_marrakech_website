@@ -9,8 +9,7 @@ export default async function HeroSection(): Promise<React.JSX.Element> {
   return (
     <section className="relative w-full overflow-hidden bg-background">
       <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:pt-12 lg:px-8 lg:pt-16">
-        <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-2">
-    
+        <div className="grid grid-cols-1 items-center lg:grid-cols-2">
           <div className="order-1 mx-auto w-full max-w-xl lg:mx-0">
             {/* EYEBROW */}
             <p
